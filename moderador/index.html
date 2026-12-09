@@ -318,6 +318,16 @@ body.en-inicio .cab-app,body.en-inicio #demo,body.en-inicio #sinRed{display:none
 .standby #btnCampanas,.standby #btnAyuda,.standby #avisosCard,.standby #btnInstalar,.standby .inicioPie,.standby .inicioFechas{display:none!important}
 .standby #vista-fotos label.alias,.standby #vista-fotos .subir,.standby #btnAltaPena,.standby .notaVivo{display:none!important}
 .notaStandby{display:none}.standby .notaStandby{display:block}
+/* Mapa en pantalla completa */
+#btnPantalla .icoReducir,.mapaCompleto #btnPantalla .icoAmpliar{display:none}
+.mapaCompleto #btnPantalla .icoReducir{display:block}
+.mapaCompleto .capaSuperior,.mapaCompleto #vista-mapa #tarjeta,.mapaCompleto body>nav,.mapaCompleto #colaFotos{display:none!important}
+.mapaCompleto .flot{top:calc(12px + env(safe-area-inset-top))}
+.mapaCompleto .leaflet-bottom{bottom:env(safe-area-inset-bottom)}
+/* Mapa en espera: la tarjeta solo con el título; al subirla se ve el resto */
+.standby #tarjeta:not(.abierta) #tLinea,.standby #tarjeta:not(.abierta) #tCuenta{display:none!important}
+.standby #tTitulo{cursor:pointer}
+.standby #btnActualizar,.standby #btnCalor,.standby #btnNotif,.standby #btnAhorro{display:none!important}
 .standby #inicioEstado{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px auto 0}
 .standby .standbyEtq{font-size:17px;margin:4px 0 10px}
 .standby .reloj{justify-content:center;gap:clamp(6px,2.2vw,14px);transform:scale(.92);transform-origin:50% 0}
@@ -808,6 +818,10 @@ html.ahorro .chispas{display:none}
     </div>
     <div class="flot">
       <button type="button" id="btnEstandarte" class="flotEst" aria-label="Centrar el mapa en el estandarte"><svg viewBox="0 0 48 64" width="22" height="29" aria-hidden="true"><path d="M24 6v55" stroke="#F6F1E4" stroke-width="3.2" stroke-linecap="round"/><path d="M9 11h30" stroke="#E8B547" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="5" r="3.4" fill="#E8B547"/><path d="M11.5 12.5h25v25L24 45 11.5 37.5z" fill="#E8B547" stroke="#8A5E10" stroke-width="1.4"/><path d="M14.5 15.5h19v20.2L24 41.4l-9.5-5.7z" fill="#2B5DA8"/><circle cx="24" cy="25" r="5.2" fill="#F6F1E4"/><path d="M20.9 28.3v-6.6l3.1 4 3.1-4v6.6" fill="none" stroke="#2B5DA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="btnPantalla" aria-pressed="false" aria-label="Ver el mapa en pantalla completa">
+        <svg class="icoAmpliar" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="icoReducir" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
       <button type="button" id="btnActualizar" aria-label="Actualizar la posición del estandarte">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
       </button>
@@ -1131,11 +1145,11 @@ html.ahorro .chispas{display:none}
 <div class="tostada" id="tostada" role="status" aria-live="polite"></div>
 
 <script src="lib/leaflet.js"></script>
-<script src="config.js?v=20261209c"></script>
-<script src="datos.js?v=20261209c"></script>
-<script src="patrimonio.js?v=20261209c"></script>
-<script src="gastronomia.js?v=20261209c"></script>
-<script src="fiesta.js?v=20261209c"></script>
-<script src="app.js?v=20261209c"></script>
+<script src="config.js?v=20261209d"></script>
+<script src="datos.js?v=20261209d"></script>
+<script src="patrimonio.js?v=20261209d"></script>
+<script src="gastronomia.js?v=20261209d"></script>
+<script src="fiesta.js?v=20261209d"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>
