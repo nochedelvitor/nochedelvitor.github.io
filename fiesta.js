@@ -18,17 +18,17 @@ window.VITOR_FIESTA = {
   // A esta hora el estandarte pasa solo a «en la puerta de la sacristía» (sin avisos). La entrega al caballero la confirma el moderador.
   puertaAuto: '2026-12-07T20:05:00+01:00',
   programa: [
-    { dia: 'Los nueve días previos', titulo: 'Novenario', texto: 'Nueve días de oración en honor a la Inmaculada, acompañados por el padre predicador que viene cada año.', video: yt('Qmdznjtzyr4'), videoTxt: 'Primera novena y pregón, 2025' },
-    { dia: 'Antes del Vítor', titulo: 'Pregón y traspaso de gorros', texto: 'Abre oficialmente la fiesta. Se presenta a los caballeros portadores y cambia la Corte de Honor.', video: yt('mKA4VcOmhxU'), videoTxt: 'Coronación e imposición de gorros, 2025' },
+    { dia: 'Los nueve días previos', titulo: 'Novenario', texto: 'Nueve días de oración en honor a la Inmaculada, acompañados por el padre predicador que viene cada año.', video: yt('4djF8cUYq5M'), videoTxt: 'Primera novena, 2026' },
+    { dia: 'Antes del Vítor', titulo: 'Pregón y traspaso de gorros', texto: 'Abre oficialmente la fiesta. Se presenta a los caballeros portadores y cambia la Corte de Honor.', video: yt('eKgh76y9yM4'), videoTxt: 'Pregón, 2026' },
     { dia: 'Antes del Vítor', titulo: 'Fogueo de caballos', texto: 'Los caballos se acostumbran a la pólvora que los acompañará toda la noche.' },
-    { dia: '7 de diciembre, por la mañana', titulo: 'Ofrenda floral', texto: 'Vecinos, familias y asociaciones desfilan con ramos hasta la iglesia y los dejan a los pies de la Virgen.', video: yt('0w9OqI7DR9Y'), videoTxt: 'Ofrenda de flores, 2025' },
-    { dia: '7 de diciembre', hora: '20:00', titulo: 'Salve y salida del estandarte', texto: 'Tras el canto de la Salve, el estandarte sale a la puerta de la sacristía, donde suele estar unas dos horas. Después va hacia la Puerta del Sol, se entrega al caballero portador y empieza la procesión. No tiene hora de final: termina cuando el pueblo lo decide.', video: yt('qgNu3Hah_j0'), videoTxt: 'Última novena y salida, 2025', clave: true },
-    { dia: 'Noche del 7 al 8', titulo: 'Procesión del Vítor', texto: 'El estandarte recorre las calles y las cinco ermitas entre hogueras, vítores y cánticos. Es la procesión más larga de la cristiandad.', video: yt('HkHlvHpTd6g'), videoTxt: 'Tramo de la carretera de Pozorrubio, 2025', clave: true },
-    { dia: '8 de diciembre, durante el Vítor', titulo: 'Misa mayor', texto: 'Se celebra en la iglesia mientras el estandarte sigue recorriendo las calles.', video: yt('pqsCkW3FAZY'), videoTxt: 'Misa mayor, 2025' },
-    { dia: '8 de diciembre', titulo: 'Entrega del estandarte', texto: 'Al llegar a la iglesia, el estandarte se va acercando a la Puerta del Sol durante cerca de una hora. Al terminar, se deja en la sacristía hasta el año siguiente.', video: yt('X-JkuZgQb0o'), videoTxt: 'Entrega del estandarte, 2025' },
-    { dia: '8 de diciembre, tras la entrega', titulo: 'Procesión de la Inmaculada en carroza', texto: 'En cuanto el estandarte queda en la sacristía, sale la Inmaculada en su carroza por las calles, acompañada por los vecinos y la banda de música.', video: yt('E_sFWK2tf6U'), videoTxt: 'Entrada de la procesión, 2025' },
+    { dia: '7 de diciembre, por la mañana', titulo: 'Ofrenda floral', texto: 'Vecinos, familias y asociaciones desfilan con ramos hasta la iglesia y los dejan a los pies de la Virgen.', video: yt('WYQ6fHJsk4I'), videoTxt: 'Ofrenda de flores, 2026' },
+    { dia: '7 de diciembre', hora: '20:00', titulo: 'Salve y salida del estandarte', texto: 'Tras el canto de la Salve, el estandarte sale a la puerta de la sacristía, donde suele estar unas dos horas. Después va hacia la Puerta del Sol, se entrega al caballero portador y empieza la procesión. No tiene hora de final: termina cuando el pueblo lo decide.', video: yt('CVkXGX2Lhzg'), videoTxt: 'Última novena, 2026', clave: true },
+    { dia: 'Noche del 7 al 8', titulo: 'Procesión del Vítor', texto: 'El estandarte recorre las calles y las cinco ermitas entre hogueras, vítores y cánticos. Es la procesión más larga de la cristiandad.', video: yt('ltTSXch6Tco'), videoTxt: 'Noche del Vítor, 2026', clave: true },
+    { dia: '8 de diciembre, durante el Vítor', titulo: 'Misa mayor', texto: 'Se celebra en la iglesia mientras el estandarte sigue recorriendo las calles.', video: yt('q-UasvusUSE'), videoTxt: 'Misa mayor, 2026' },
+    { dia: '8 de diciembre', titulo: 'Entrega del estandarte', texto: 'Al llegar a la iglesia, el estandarte se va acercando a la Puerta del Sol durante cerca de una hora. Al terminar, se deja en la sacristía hasta el año siguiente.', video: yt('VJQQZnIfcqI'), videoTxt: 'Entrega del estandarte, 2026' },
+    { dia: '8 de diciembre, tras la entrega', titulo: 'Procesión de la Inmaculada en carroza', texto: 'En cuanto el estandarte queda en la sacristía, sale la Inmaculada en su carroza por las calles, acompañada por los vecinos y la banda de música.' },
     { dia: '8 de diciembre, al terminar la procesión', titulo: 'Fuegos artificiales', texto: 'Cuando la Inmaculada vuelve a la iglesia, los fuegos artificiales iluminan el cielo de Horcajo.' },
-    { dia: '9 de diciembre', titulo: 'Misa en recuerdo de los horcajeños', texto: 'Misa en memoria de los horcajeños que nos dejaron y que nos transmitieron la fiesta.' }
+    { dia: '9 de diciembre', titulo: 'Misa en recuerdo de los horcajeños', texto: 'Misa en memoria de los horcajeños que nos dejaron y que nos transmitieron la fiesta.', video: yt('XKv0YyhvXV4'), videoTxt: 'Misa de difuntos, 2026' }
   ],
   // Lista oficial de portadores (número de orden entre paréntesis).
   portadores: [
@@ -40,14 +40,16 @@ window.VITOR_FIESTA = {
   ],
   videos: [
     Object.assign(yt('lqaxZCBHB5c'), { titulo: 'Vídeo resumen del Vítor 2026' }),
-    Object.assign(yt('ltTSXch6Tco'), { titulo: 'Noche del Vítor 2026: salida del estandarte (directo)' }),
-    Object.assign(yt('aG9xYTZCqHg'), { titulo: 'Fiesta declarada de interés turístico nacional' }),
-    Object.assign(yt('nrypZ4m6hmE'), { titulo: 'Programa especial Vítor 2025' }),
-    Object.assign(yt('qgNu3Hah_j0'), { titulo: 'Última novena y salida del estandarte' }),
-    Object.assign(yt('HkHlvHpTd6g'), { titulo: 'Tramo de la carretera de Pozorrubio' }),
-    Object.assign(yt('X-JkuZgQb0o'), { titulo: 'Entrega del estandarte' }),
-    Object.assign(yt('E_sFWK2tf6U'), { titulo: 'Entrada de la procesión de la Inmaculada' }),
-    Object.assign(yt('pqsCkW3FAZY'), { titulo: 'Misa mayor' })
+    Object.assign(yt('ltTSXch6Tco'), { titulo: 'Noche del Vítor 2026: salida y procesión' }),
+    Object.assign(yt('VJQQZnIfcqI'), { titulo: 'Entrega del estandarte 2026' }),
+    Object.assign(yt('q-UasvusUSE'), { titulo: 'Misa mayor 2026' }),
+    Object.assign(yt('WYQ6fHJsk4I'), { titulo: 'Ofrenda de flores 2026' }),
+    Object.assign(yt('CVkXGX2Lhzg'), { titulo: 'Última novena 2026' }),
+    Object.assign(yt('dnRQx11gNcw'), { titulo: 'Coronación de damas y reinas 2026' }),
+    Object.assign(yt('eKgh76y9yM4'), { titulo: 'Pregón 2026' }),
+    Object.assign(yt('4djF8cUYq5M'), { titulo: 'Primera novena 2026' }),
+    Object.assign(yt('XKv0YyhvXV4'), { titulo: 'Misa en recuerdo de los horcajeños 2026' }),
+    Object.assign(yt('wJkuidyJ5_I'), { titulo: 'El Vítor, Fiesta de Interés Turístico Nacional' })
   ]
 };
 })();
