@@ -940,7 +940,7 @@ function pintarEstado() {
     stats.append(pill('Llegada a la iglesia', hora(e.llegadaT)), pill('En la sacristía', hora(e.sacristiaT)));
     if (e.salidaT) stats.append(pill('Duración', dura(e.sacristiaT - e.salidaT)));
     cuentaVisible();
-    sub.textContent = 'Los avisos están cerrados. Puedes seguir subiendo fotos de la procesión del 8 y de los fuegos artificiales hasta la 01:00.';
+    sub.textContent = STANDBY ? 'Los avisos y la subida de fotos están cerrados hasta el ' + PROXIMA + '. Las fotos de la gente siguen en el mapa y en la galería.' : 'Los avisos están cerrados. Puedes seguir subiendo fotos de la procesión del 8 y de los fuegos artificiales hasta la 01:00.';
     if (ahora < T_FIN) bots.append(botonFotoFinal());
   } else if (e.llegandoT != null) {
     tit.textContent = 'Llegando a la Puerta del Sol';
@@ -3168,7 +3168,25 @@ async function arrancar() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#visor').hidden) $('#visor').hidden = true; else cerrarHojas(); } });
   $('#visor').addEventListener('click', () => { $('#visor').hidden = true; });
   $('#legalOk').addEventListener('click', () => { guarda.set('vitor_legal', Date.now()); cerrarHojas(); pedirFoto(); });
-  $('#tAsa').addEventListener('click', () => { const m = $('#tMas'), abre = m.hidden; m.hidden = !abre; $('#tAsa').setAttribute('aria-expanded', abre); altoTarjeta(); });
+  const plegarTarjeta = () => { const m = $('#tMas'), abre = m.hidden; m.hidden = !abre; $('#tAsa').setAttribute('aria-expanded', abre); $('#tarjeta').classList.toggle('abierta', abre); altoTarjeta(); };
+  $('#tAsa').addEventListener('click', plegarTarjeta);
+  if (STANDBY) $('#tTitulo').addEventListener('click', plegarTarjeta);
+  // Mapa en pantalla completa: oculta cabecera, tarjeta y menú; y, si el navegador lo permite, pantalla completa de verdad
+  const pantalla = (on) => {
+    document.documentElement.classList.toggle('mapaCompleto', on);
+    const b = $('#btnPantalla'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Salir de la pantalla completa' : 'Ver el mapa en pantalla completa');
+    setTimeout(() => { if (mapa) mapa.invalidateSize(); altoTarjeta(); }, 80);
+  };
+  $('#btnPantalla').addEventListener('click', () => {
+    const on = !document.documentElement.classList.contains('mapaCompleto'), d = document.documentElement;
+    try {
+      if (on && d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen().catch(() => {});
+      else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) { /* iPhone: basta con ocultar lo demás */ }
+    pantalla(on);
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.documentElement.classList.contains('mapaCompleto')) pantalla(false); });
+  window.addEventListener('hashchange', () => { if (!/^#?mapa/.test(location.hash) && document.documentElement.classList.contains('mapaCompleto')) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); pantalla(false); } });
   $('#btnEstandarte').addEventListener('click', () => { seguir = true; verEstandarte(18); });
   if (window.ResizeObserver) new ResizeObserver(altoTarjeta).observe($('#tarjeta'));
   // Los botones redondos del mapa siempre justo debajo de la barra superior, mida lo que mida
