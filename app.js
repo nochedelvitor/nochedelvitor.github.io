@@ -568,7 +568,7 @@ const api = LOCAL ? {
   fotosCache: null, fotosHora: 0,
   async fotos(forzar) {
     if (!forzar && this.fotosCache && Date.now() - this.fotosHora < (C.FOTOS_REFRESCO_S || 120) * 1000) return this.fotosCache;
-    const { data, error } = await sb.from('fotos_publicas').select('id,lat,lon,creado,megusta,autor,pena').order('creado', { ascending: false }).limit(300);
+    const { data, error } = await sb.from('fotos_publicas').select('id,lat,lon,creado,megusta,autor,pena').order('creado', { ascending: false }).limit(1000);
     if (error) throw error;
     this.fotosCache = data.map(f => this.conUrl(f)); this.fotosHora = Date.now();
     return this.fotosCache;
@@ -1269,10 +1269,16 @@ async function procesarFoto(archivo) {
     refrescar();
   } catch (e) { tostada('No se pudo subir la foto: ' + (e.message || 'sin conexión'), true); }
 }
+// Calle y número aproximado de cada foto del Vítor 2026 (Catastro, parcela más cercana al punto de la foto).
+// Clave: primeros 8 caracteres del id de la foto → índice de calle y número.
+const CALLES_2026 = 'Calle El Romero|Calle del Carmen|Calle Santa Ana|Paseo Ángela Rosa de Silva|Carretera de Pozorrubio|Calle del Agua|Calle Alonso de Céspedes|Calle Cerrillo Tomás|Calle María Teresa de Silva|Plaza del Cerrillo|Calle Cantarranas|Carretera de Cabezamesada|Calle Mártires|Calle San Sebastián|Calle Santísimo|Calle Agrupación Protección Civil|Plaza de la Inmaculada|Calle Real|Plaza de España|Avenida Castilla-La Mancha|Calle Melchor Cano|Calle Corral|Calle Ocaña|Calle Saturno|Calle Las Cruces|Calle Ramón y Cajal|Calle del Pozo|Calle Isabel la Católica|Calle Huertas'.split('|');
+const DIRS_2026 = new Map('e4423178:0,3;8dc0c571:1,1;45c3360a:2,10;d8b8ed51:0,3;3b4858a9:3,4;6131b6fd:4,25;11f8f220:5,3;b5f0887c:6,9;1626fb45:0,3;f89b6162:0,3;d2466c16:2,10;9f75d713:7,3;b39c579c:7,3;c4cde1c2:5,2;335aed23:8,10;d9c34ed7:9,3;1a2fd4ea:10,18;321454f1:10,17;81e879f2:10,40;e7da5004:11,20;49a62706:12,6;1e9d5a92:13,36;2efcc9b3:11,28;08c89ebc:10,5;04efc671:12,3;ec5ca71c:4,31;d5b66895:9,4;44bc4c71:14,2;22a7a07d:1,1;fbef74b6:8,12;9fe87aa1:6,29;c784279b:14,2;b230b030:10,12;310fdf1c:1,17;9ce898bd:15,23;58ccd263:16,1;d3f68c7f:3,32;889b42cb:11,28;86188bd4:11,9;1ec9cc06:17,76;b6b47c78:1,15;04b0194e:6,2;3df6ac9e:18,6;2cf1ffec:9,3;6e340ad0:1,17;2396f954:10,54;31cd995f:14,2;943a4b2f:4,2;30f64102:11,7;560b6968:7,3;83e7b9a5:1,34;fa546540:9,3;c8af117b:9,3;639220c0:9,3;3731a8bb:9,3;bccfebf9:16,1;2824ff02:1,13;f3c08fb8:1,17;0ea3063b:1,19;186ac472:1,13;f583fea5:10,47;fd8e27c3:16,1;2acdb448:19,2;6932de6e:10,8;02878093:9,3;d8ab6a3e:20,47;d2dda751:5,19;72254393:9,4;99a63d4c:10,8;52d4b27e:10,19;8f64ed3f:17,76;3bca0799:10,19;54528052:9,2;74b922de:10,14;06351015:21,2;ad413965:22,31;7b0dddcd:10,63;6094e594:23,6;1407ecb9:10,46;2fa51525:5,19;e905cc78:10,61;325c6f29:10,57;27e76e65:10,57;88f920ae:10,18;4ab2656e:10,63;d89eb440:13,9;804df834:10,59;690a8753:24,19;ba4beb4e:25,6;51c62d70:15,25;5fbfe66a:10,83;ab00736b:6,11;6861ed66:9,3;5a2710de:9,3;adbd94d3:11,8;e3f05847:11,28;3203db1b:21,2;e8baf46d:6,2;b926300a:13,9;cb7d83f1:0,3;e49701c8:9,3;1e367d32:13,7;3575702a:26,10;e09c8a38:2,12;e739fbbf:4,8;656f65ae:6,2;5dee839f:20,1;f9ba89d4:20,7;6335bdfc:20,60;a502f13b:11,7;d91aca1b:3,5;165e7f42:21,2;8b229ecd:6,9;420d2e93:24,18;0108d21c:4,2;8a7bf440:9,3;4228eea6:27,7;177f7f1f:24,35;a9da968d:5,19;873b4883:24,17;21425240:9,3;850a5127:24,8;4277e2c1:1,22;c84a0003:19,11;daf721ba:18,2;e64f2c92:27,5;c36482c2:14,22;bb6f6442:25,1;f57d91e8:9,3;792c443d:9,3;712f7c3e:9,3;0764e53b:28,1;00bae1fa:14,45;031da07a:1,5;38d87454:14,19;df811845:18,6;3fa939dd:18,1;2a8e942e:14,35;785b1341:14,41;14cb7052:4,4;fd9fcccc:6,31;cb2272a0:6,31'.split(';').map(x => { const [k, v] = x.split(':'), [c, n] = v.split(','); return [k, CALLES_2026[+c] + ', ' + n]; }));
 function lugarDe(f) {
   if (sinLugar(f)) return 'Horcajo de Santiago';
   let m = null; D.puntos.forEach(p => { const d = dist(f.lat, f.lon, p.lat, p.lon); if (!m || d < m.d) m = { d, p }; });
-  return (m.d < 60 ? '' : 'Cerca de ') + m.p.n;
+  if (m.d < 30) return m.p.n;                                   // en la misma ermita, iglesia o lugar señalado
+  const dir = DIRS_2026.get(String(f.id || '').slice(0, 8));
+  return dir || (m.d < 60 ? '' : 'Cerca de ') + m.p.n;
 }
 /** Cuenta atrás en cajas (días, horas, minutos) hasta una fecha. */
 function cuentaAtras(destino, para) {
@@ -1362,7 +1368,7 @@ async function darMeGusta(f) {
 }
 function verFoto(f) {
   $('#fotoGrande').src = f.url; $('#fotoGrande').alt = 'Foto en ' + lugarDe(f);
-  $('#fotoPie').textContent = lugarDe(f) + ', ' + hora(f.creado);
+  $('#fotoPie').textContent = lugarDe(f) + ' · ' + hora(f.creado);
   const au = $('#fotoAutor'); au.replaceChildren(h('span', {}, 'Foto de ', h('b', { text: autorDe(f) })));
   if (f.autor) au.append(h('button', { type: 'button', class: 'enlace', text: 'Ver sus fotos', onclick: () => { cerrarHojas(); filtrarAutor(f.autor); } }));
   if (f.pena && nombrePena(f.pena)) au.append(h('a', { class: 'enlace', href: '#pena-' + f.pena, onclick: () => cerrarHojas(), text: 'Álbum de ' + nombrePena(f.pena) }));
