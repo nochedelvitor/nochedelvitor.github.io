@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reiniciar la app · Vítor 2026</title>
+<style>body{margin:0;min-height:100vh;background:#141B3A;color:#F6F1E4;font:18px/1.45 system-ui,sans-serif;padding:48px 24px;box-sizing:border-box}
+h1{color:#E8B547;font-size:28px;margin:0 0 12px}a{color:#E8B547;font-weight:700}#p{margin:18px 0}</style></head>
+<body>
+<h1>Reiniciando la app…</h1>
+<p>Borramos la copia guardada en este móvil para cargar la versión nueva. No se borran tus avisos ni tus fotos.</p>
+<p id="p">Un momento…</p>
+<script>
+(async function () {
+  const p = document.getElementById('p');
+  try {
+    if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+    if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    p.innerHTML = 'Listo. <a href="./?n=' + Date.now() + '#inicio">Abrir la app</a>';
+    setTimeout(() => { location.replace('./?n=' + Date.now() + '#inicio'); }, 1500);
+  } catch (e) { p.innerHTML = 'No se pudo reiniciar (' + e.message + '). <a href="./">Abrir la app</a>'; }
+})();
+</script>
+</body></html>
