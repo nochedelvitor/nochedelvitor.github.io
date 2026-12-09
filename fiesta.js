@@ -39,6 +39,8 @@ window.VITOR_FIESTA = {
     { anio: 2030, estandarte: ['José Luis López López', 336], borlas: [['José Carlos Mejía Díaz', 363], ['Julián Martínez García', 372]] }
   ],
   videos: [
+    Object.assign(yt('lqaxZCBHB5c'), { titulo: 'Vídeo resumen del Vítor 2026' }),
+    Object.assign(yt('ltTSXch6Tco'), { titulo: 'Noche del Vítor 2026: salida del estandarte (directo)' }),
     Object.assign(yt('aG9xYTZCqHg'), { titulo: 'Fiesta declarada de interés turístico nacional' }),
     Object.assign(yt('nrypZ4m6hmE'), { titulo: 'Programa especial Vítor 2025' }),
     Object.assign(yt('qgNu3Hah_j0'), { titulo: 'Última novena y salida del estandarte' }),

@@ -1621,7 +1621,8 @@ function pintarFiesta() {
   });
   if (STANDBY) $('#programa').append(h('li', { class: 'clave' }, h('span', { class: 'dia' }, 'Vítor 2026'), h('strong', { text: 'Así fue el Vítor 2026' }),
     h('p', { text: 'Entregado al caballero el 7 de diciembre a las 21:21, llegada a la iglesia el 8 a las 19:34 y en la sacristía a las 20:03: 22 horas y 42 minutos de procesión. Con las horas de cada ermita, las cifras de la noche y las fotos de la gente.' }),
-    h('a', { class: 'vid', href: '#resumen', text: 'Ver el resumen del Vítor 2026' })));
+    h('a', { class: 'vid', href: '#resumen', text: 'Ver el resumen del Vítor 2026' }),
+    (() => { const a = h('a', { class: 'vid', href: 'https://www.youtube.com/watch?v=lqaxZCBHB5c', target: '_blank', rel: 'noopener' }); a.innerHTML = ico('<path d="M8 6l10 6-10 6z"/>', 18); a.append(' Vídeo: resumen del Vítor 2026, del Ayuntamiento'); return a; })()));
   const [ya, ...prox] = F.portadores, pc = $('#portadores');
   pc.append(h('div', { class: 'portAhora' }, h('div', { class: 'anio', text: String(ya.anio) }),
     h('dl', {}, h('dt', { text: 'Estandarte' }), h('dd', {}, ya.estandarte[0], h('small', { text: 'n.º ' + ya.estandarte[1] })),
