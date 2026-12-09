@@ -1,0 +1,34 @@
+# Mantiene activa la base de datos gratuita de Supabase (se pausa tras 7 días sin uso).
+# Cada lunes y jueves hace unas consultas de solo lectura y deja constancia en actividad.txt
+# (así GitHub tampoco desactiva esta tarea por falta de actividad en el repositorio).
+name: Mantener Supabase activo
+on:
+  schedule:
+    - cron: '17 7 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar Supabase
+        env:
+          URL: https://thyrzemjtcmvgsveapbf.supabase.co
+          KEY: sb_publishable_VPFe6mVIWSu91ZweyETKbA_iKaImW0L
+        run: |
+          set -e
+          for t in fotos_publicas penas_publicas; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/$t?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+            echo "$t -> $code"
+            [ "$code" = "200" ] || { echo "Supabase no responde (¿pausado?)"; exit 1; }
+          done
+      - name: Anotar la actividad
+        run: |
+          date -u '+%Y-%m-%d %H:%M UTC' > actividad.txt
+          git config user.name "nochedelvitor"
+          git config user.email "nochedelvitor@users.noreply.github.com"
+          git add actividad.txt
+          git commit -m "Supabase activo $(date -u +%F)" || true
+          git push
