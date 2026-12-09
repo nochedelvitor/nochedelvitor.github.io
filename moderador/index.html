@@ -316,6 +316,8 @@ body.en-inicio .cab-app,body.en-inicio #demo,body.en-inicio #sinRed{display:none
 #vista-inicio{background:var(--noche)}
 /* Modo espera hasta el Vítor 2027: portada solo con la cuenta atrás */
 .standby #btnCampanas,.standby #btnAyuda,.standby #avisosCard,.standby #btnInstalar,.standby .inicioPie,.standby .inicioFechas{display:none!important}
+.standby #vista-fotos label.alias,.standby #vista-fotos .subir,.standby #btnAltaPena,.standby .notaVivo{display:none!important}
+.notaStandby{display:none}.standby .notaStandby{display:block}
 .standby #inicioEstado{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px auto 0}
 .standby .standbyEtq{font-size:17px;margin:4px 0 10px}
 .standby .reloj{justify-content:center;gap:clamp(6px,2.2vw,14px);transform:scale(.92);transform-origin:50% 0}
@@ -843,7 +845,8 @@ html.ahorro .chispas{display:none}
         <a href="#fotos" role="tab" id="tabFotos" aria-selected="true">Galería</a><a href="#penas" role="tab" id="tabPenas" aria-selected="false">Peñas</a><a href="#mialbum" role="tab" aria-selected="false">Mi Vítor</a>
       </div>
       <h2>Fotos de la fiesta</h2>
-      <p class="nota">Cada foto se hace desde la app y queda clavada en el mapa donde se tomó.</p>
+      <p class="nota notaVivo">Cada foto se hace desde la app y queda clavada en el mapa donde se tomó.</p>
+      <p class="nota notaStandby">Las fotos que hizo la gente durante el Vítor 2026, cada una en el lugar del mapa donde se tomó. La subida de fotos está cerrada hasta la próxima edición.</p>
       <label class="alias" for="alias">Tu nombre o apodo
         <input id="alias" type="text" maxlength="20" autocomplete="nickname" placeholder="Ej.: Juan Juan" enterkeyhint="done">
         <span class="nota">Saldrá junto a tus fotos y en el ranking de fotógrafos. Si lo dejas vacío, serán de «Anónimo».</span>
@@ -882,7 +885,8 @@ html.ahorro .chispas{display:none}
       </div>
       <div id="penasCab">
         <h2>Peñas del Vítor</h2>
-        <p class="nota">Cada peña tiene su álbum con hasta 100 fotos. Da de alta la tuya: cuando la apruebe el moderador, recibirás un enlace para administrarlo.</p>
+        <p class="nota notaVivo">Cada peña tiene su álbum con hasta 100 fotos. Da de alta la tuya: cuando la apruebe el moderador, recibirás un enlace para administrarlo.</p>
+        <p class="nota notaStandby">Los álbumes de las peñas en el Vítor 2026. El alta de peñas está cerrada hasta la próxima edición.</p>
         <button type="button" class="principal" id="btnAltaPena">Dar de alta tu peña</button>
       </div>
       <div id="listaPenas"></div>
@@ -901,11 +905,8 @@ html.ahorro .chispas{display:none}
         <a class="dEnlace" id="dEnlace" target="_blank" rel="noopener">Abrir el directo en YouTube</a>
       </div>
       <nav class="saltos" aria-label="Apartados de la fiesta">
-        <a href="#apRes">Resumen 2026</a><a href="#apProg">Programa</a><a href="#apPort">Portadores</a><a href="#apLug">Lugares</a><a href="#apVid">Vídeos</a>
+<a href="#apProg">Programa</a><a href="#apPort">Portadores</a><a href="#apLug">Lugares</a><a href="#apVid">Vídeos</a>
       </nav>
-      <h3 class="grupo" id="apRes" tabindex="-1">Resumen del Vítor 2026</h3>
-      <p class="nota">La procesión minuto a minuto, las cifras de la noche y las fotos de la gente.</p>
-      <p><a class="boton" href="#resumen">Ver el resumen del Vítor 2026</a></p>
       <h3 class="grupo" id="apProg" tabindex="-1">Programa</h3>
       <ol id="programa"></ol>
       <h3 class="grupo" id="apPort" tabindex="-1">Portadores</h3>
@@ -1130,11 +1131,11 @@ html.ahorro .chispas{display:none}
 <div class="tostada" id="tostada" role="status" aria-live="polite"></div>
 
 <script src="lib/leaflet.js"></script>
-<script src="config.js?v=20261209b"></script>
-<script src="datos.js?v=20261209b"></script>
-<script src="patrimonio.js?v=20261209b"></script>
-<script src="gastronomia.js?v=20261209b"></script>
-<script src="fiesta.js?v=20261209b"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="config.js?v=20261209c"></script>
+<script src="datos.js?v=20261209c"></script>
+<script src="patrimonio.js?v=20261209c"></script>
+<script src="gastronomia.js?v=20261209c"></script>
+<script src="fiesta.js?v=20261209c"></script>
+<script src="app.js?v=20261209c"></script>
 </body>
 </html>
