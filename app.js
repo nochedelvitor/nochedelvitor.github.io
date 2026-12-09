@@ -1605,6 +1605,9 @@ function pintarFiesta() {
     if (x.video) { const a = h('a', { class: 'vid', href: x.video.url, target: '_blank', rel: 'noopener' }); a.innerHTML = ico('<path d="M8 6l10 6-10 6z"/>', 18); a.append(' Vídeo: ' + x.videoTxt); li.append(a); }
     $('#programa').append(li);
   });
+  if (STANDBY) $('#programa').append(h('li', { class: 'clave' }, h('span', { class: 'dia' }, 'Vítor 2026'), h('strong', { text: 'Así fue el Vítor 2026' }),
+    h('p', { text: 'Entregado al caballero el 7 de diciembre a las 21:21, llegada a la iglesia el 8 a las 19:34 y en la sacristía a las 20:03: 22 horas y 42 minutos de procesión. Con las horas de cada ermita, las cifras de la noche y las fotos de la gente.' }),
+    h('a', { class: 'vid', href: '#resumen', text: 'Ver el resumen del Vítor 2026' })));
   const [ya, ...prox] = F.portadores, pc = $('#portadores');
   pc.append(h('div', { class: 'portAhora' }, h('div', { class: 'anio', text: String(ya.anio) }),
     h('dl', {}, h('dt', { text: 'Estandarte' }), h('dd', {}, ya.estandarte[0], h('small', { text: 'n.º ' + ya.estandarte[1] })),
@@ -2485,9 +2488,9 @@ async function pintarAlbum(id) {
     const total = await api.cuantasPena(id).catch(() => fotosP.length);
     kids.push(h('div', { class: 'penaAdmin' },
       h('h3', { text: 'Administrar el álbum' }),
-      h('p', { class: 'nota', text: total + ' de ' + PENAS_MAX + ' fotos. Súbelas desde la galería del móvil; si llegas a ' + PENAS_MAX + ', borra alguna para subir más.' }),
+      h('p', { class: 'nota', text: STANDBY ? total + ' fotos en el álbum del Vítor 2026. La subida está cerrada hasta la próxima edición.' : total + ' de ' + PENAS_MAX + ' fotos. Súbelas desde la galería del móvil; si llegas a ' + PENAS_MAX + ', borra alguna para subir más.' }),
       h('div', { class: 'fila' },
-        h('button', { type: 'button', class: 'principal', text: 'Subir fotos al álbum', disabled: total >= PENAS_MAX, onclick: () => { if (!guarda.get('vitor_legal')) return abrir('#hojaLegal'); const i = $('#penaArchivos'); i.value = ''; i.click(); } }),
+        (STANDBY ? null : h('button', { type: 'button', class: 'principal', text: 'Subir fotos al álbum', disabled: total >= PENAS_MAX, onclick: () => { if (!guarda.get('vitor_legal')) return abrir('#hojaLegal'); const i = $('#penaArchivos'); i.value = ''; i.click(); } })),
         h('button', { type: 'button', text: 'Cambiar el logotipo', onclick: () => { const i = $('#penaLogoNuevo'); i.value = ''; i.click(); } })),
       cajaEnlaceMiembros(p, codigo),
       pintarProgresoDiploma(p, fotosP),
@@ -2501,8 +2504,8 @@ async function pintarAlbum(id) {
     const total = await api.cuantasPena(id).catch(() => fotosP.length);
     kids.push(h('div', { class: 'penaAdmin' },
       h('h3', { text: 'Eres de ' + p.nombre }),
-      h('p', { class: 'nota', text: 'Puedes subir fotos al álbum de la peña desde cualquier punto de Horcajo. ' + total + ' de ' + PENAS_MAX + ' fotos.' }),
-      h('div', { class: 'fila' }, h('button', { type: 'button', class: 'principal', text: 'Subir fotos al álbum', disabled: total >= PENAS_MAX, onclick: () => { if (!guarda.get('vitor_legal')) return abrir('#hojaLegal'); const i = $('#penaArchivos'); i.value = ''; i.click(); } }))));
+      h('p', { class: 'nota', text: STANDBY ? total + ' fotos en el álbum de la peña del Vítor 2026.' : 'Puedes subir fotos al álbum de la peña desde cualquier punto de Horcajo. ' + total + ' de ' + PENAS_MAX + ' fotos.' }),
+      h('div', { class: 'fila' }, (STANDBY ? null : h('button', { type: 'button', class: 'principal', text: 'Subir fotos al álbum', disabled: total >= PENAS_MAX, onclick: () => { if (!guarda.get('vitor_legal')) return abrir('#hojaLegal'); const i = $('#penaArchivos'); i.value = ''; i.click(); } })))));
   }
   const rej = h('div', { class: 'rejillaPena' });
   if (!fotosP.length) rej.append(h('p', { class: 'vacio', text: admin ? 'El álbum está vacío. Sube las primeras fotos de la peña.' : 'Esta peña aún no ha subido fotos.' }));
@@ -2557,11 +2560,11 @@ async function pintarMiAlbum() {
   nom.addEventListener('change', () => { const v = nom.value.trim(); guarda.set('alias', v); const a = $('#alias'); if (a) a.value = v; tostada(v ? 'Nombre guardado.' : 'Sin nombre: escribe uno para el diploma.'); pintarMiAlbum(); });
   kids.push(h('div', { class: 'penaCab' }, h('div', { class: 'miAvatar', 'aria-hidden': 'true', text: (nombre || '¡V')[0].toUpperCase() }),
       h('div', {}, h('h2', { text: nombre || 'Mi Vítor' }), h('p', { class: 'nota', text: mias.length + (mias.length === 1 ? ' foto' : ' fotos') + ' · ' + mias.reduce((a, f) => a + (f.megusta || 0), 0) + ' ♥' }))),
-    h('label', { class: 'alias', for: 'aliasMiAlbum' }, 'Tu nombre para el diploma', nom),
-    h('p', { class: 'nota avisoMovil', text: 'Sin registro: para crear tu álbum, la app registra este móvil con un identificador anónimo (no pide teléfono ni correo). Tu álbum queda guardado en este móvil: si cambias de móvil o borras los datos del navegador no se puede recuperar, aunque tus fotos seguirán en el mapa.' }));
+    STANDBY ? null : h('label', { class: 'alias', for: 'aliasMiAlbum' }, 'Tu nombre para el diploma', nom),
+    STANDBY ? null : h('p', { class: 'nota avisoMovil', text: 'Sin registro: para crear tu álbum, la app registra este móvil con un identificador anónimo (no pide teléfono ni correo). Tu álbum queda guardado en este móvil: si cambias de móvil o borras los datos del navegador no se puede recuperar, aunque tus fotos seguirán en el mapa.' }));
   const caj = h('div', { class: 'penaAdmin' }, h('h3', { text: 'Tu recorrido' }),
-    h('p', { class: 'nota', text: 'Haz fotos desde la app durante la procesión: las que subas desde este móvil, sueltas o en el álbum de tu peña, se juntan aquí.' }),
-    h('div', { class: 'fila' }, h('a', { class: 'boton principal', href: '#fotos', text: 'Hacer una foto' })),
+    h('p', { class: 'nota', text: STANDBY ? 'Las fotos que subiste desde este móvil durante el Vítor 2026, sueltas o en el álbum de tu peña.' : 'Haz fotos desde la app durante la procesión: las que subas desde este móvil, sueltas o en el álbum de tu peña, se juntan aquí.' }),
+    STANDBY ? null : h('div', { class: 'fila' }, h('a', { class: 'boton principal', href: '#fotos', text: 'Hacer una foto' })),
     pintarProgresoDiploma(yo, mias),
     collageDisponible()
       ? h('div', { class: 'fila', style: 'margin-top:10px' },
@@ -2570,7 +2573,7 @@ async function pintarMiAlbum() {
       : h('p', { class: 'nota', style: 'margin-top:10px', text: 'Cuando el estandarte llegue a la sacristía podrás descargar y compartir el collage con todas tus fotos.' }));
   kids.push(caj);
   const rej = h('div', { class: 'rejillaPena' });
-  if (!mias.length) rej.append(h('p', { class: 'vacio', text: 'Aún no has subido fotos desde este móvil.' }));
+  if (!mias.length) rej.append(h('p', { class: 'vacio', text: STANDBY ? 'Desde este móvil no se subieron fotos en el Vítor 2026.' : 'Aún no has subido fotos desde este móvil.' }));
   mias.slice().reverse().forEach(f => rej.append(h('div', { class: 'foto' }, h('button', { type: 'button', class: 'ver', onclick: () => verFoto(f), 'aria-label': 'Ver tu foto' }, h('img', { src: f.mini, alt: '', loading: 'lazy' })), chipMeGusta(f))));
   kids.push(rej);
   caja.replaceChildren(...kids);
