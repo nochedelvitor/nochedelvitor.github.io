@@ -1598,6 +1598,14 @@ function pintarDirecto(F) {
     if (!marco.firstChild) marco.append(h('iframe', { src: 'https://www.youtube.com/embed/' + F.previo.id + '?autoplay=0&playsinline=1&rel=0', title: F.previo.titulo, allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
     return;
   }
+  if (F.despues && (STANDBY || (!isNaN(hasta) && ahora > hasta))) {   // terminados los directos: la salida del estandarte
+    $('#directoYT').classList.remove('fuera'); $('#directoYT').classList.add('previo');
+    $('#dRotuloTxt').textContent = F.despues.titulo;
+    $('#dEnlace').textContent = 'Ver más vídeos en el canal del Ayuntamiento';
+    $('#dEnlace').href = (F.canal || '').replace(/\/$/, '') || abrir;
+    marco.replaceChildren(h('iframe', { src: 'https://www.youtube.com/embed/' + F.despues.id + '?autoplay=0&playsinline=1&rel=0', title: F.despues.titulo, allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
+    return;
+  }
   if (!enFechas) { $('#dEnlace').textContent = 'Ver los directos en el canal del Ayuntamiento'; return; }
   if (src && !marco.firstChild) marco.append(h('iframe', { src: src + '?autoplay=0&playsinline=1&rel=0', title: 'Directo de El Vítor en YouTube', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', loading: 'lazy', referrerpolicy: 'strict-origin-when-cross-origin' }));
 }

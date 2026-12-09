@@ -11,6 +11,8 @@ window.VITOR_FIESTA = {
   directoDesde: '2026-11-25T00:00:00+01:00',
   // Emisión en directo de VITOR TV (manda sobre DIRECTO_YOUTUBE de config.js). Si el Ayuntamiento reinicia el directo, cambia aquí el id.
   directoVideo: 'vA17Wih5vHY',
+  // Vídeo fijo de la cabecera cuando terminan los directos (y en el modo de espera hasta la próxima edición)
+  despues: { id: 'ltTSXch6Tco', titulo: 'Salida del estandarte · Vítor 2026' },
   // Apertura de fotos (los avisos de posición se abren al entregar el estandarte al caballero). Manda sobre FIESTA_INICIO de config.js.
   inicio: '2026-12-07T20:00:00+01:00',
   // A esta hora el estandarte pasa solo a «en la puerta de la sacristía» (sin avisos). La entrega al caballero la confirma el moderador.
