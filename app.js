@@ -3240,6 +3240,22 @@ async function arrancar() {
   });
   $('#modSalir').addEventListener('click', async () => { await api.salir(); pintarModeracion(); });
   window.addEventListener('hashchange', ruta);
+  // Vídeos de La Fiesta: se ven dentro de la app, sin abrir YouTube aparte
+  const ytId = u => { const m = String(u || '').match(/(?:[?&]v=|youtu\.be\/|\/live\/|\/embed\/)([\w-]{11})/); return m && m[1]; };
+  let videoAbierto = null;
+  const cerrarVideo = () => { if (!videoAbierto) return; videoAbierto.marco.remove(); videoAbierto.orig.hidden = false; videoAbierto = null; };
+  $('#vista-fiesta').addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return; const id = ytId(a.href); if (!id) return;
+    e.preventDefault(); const mismo = videoAbierto && videoAbierto.orig === a; cerrarVideo(); if (mismo) return;
+    const titulo = a.textContent.replace(/^\s*Vídeo:\s*/, '').trim() || 'Vídeo del Vítor';
+    const marco = h('div', { class: 'ytMarco' },
+      h('div', { class: 'ytCaja' }, h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0', title: titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' })),
+      h('div', { class: 'ytPie' }, h('span', { text: titulo }), h('button', { type: 'button', class: 'ytCerrar', text: 'Cerrar vídeo', onclick: cerrarVideo })));
+    if (a.classList.contains('video')) a.hidden = true;
+    a.after(marco); videoAbierto = { marco, orig: a };
+    setTimeout(() => marco.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  });
+  window.addEventListener('hashchange', () => { if (!/^#?fiesta/.test(location.hash)) cerrarVideo(); });
   ruta();
   window.__vitorListo = true;   // la app ya se ve: el diagnóstico de index.html no salta
   await refrescar();

@@ -1,7 +1,7 @@
 /* ¡Vítor! en vivo — trabajador de la app instalada.
    Guarda los archivos propios para que la app abra al instante y aguante cortes de cobertura.
    Los avisos, fotos y el mapa vienen siempre de la red (no se guardan aquí). */
-const VERSION = 'vitor2026-12-09h';  // el año va delante: cada edición tiene su propia copia
+const VERSION = 'vitor2026-12-10a';  // el año va delante: cada edición tiene su propia copia
 const BASE = ['./', 'app.js', 'config.js', 'datos.js', 'patrimonio.js', 'gastronomia.js', 'fiesta.js',
   'manifest.webmanifest', 'lib/leaflet.js', 'lib/leaflet.css', 'lib/supabase.js', 'audio/campanas-horcajo.mp3', 'img/portada-estandarte.jpg', 'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
   'fuentes/big-shoulders-display-latin-800-normal.woff2', 'fuentes/atkinson-hyperlegible-latin-400-normal.woff2',
