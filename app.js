@@ -2522,6 +2522,13 @@ async function pintarAlbum(id) {
       h('p', { class: 'nota', text: STANDBY ? total + ' fotos en el álbum de la peña del Vítor 2026.' : 'Puedes subir fotos al álbum de la peña desde cualquier punto de Horcajo. ' + total + ' de ' + PENAS_MAX + ' fotos.' }),
       h('div', { class: 'fila' }, (STANDBY ? null : h('button', { type: 'button', class: 'principal', text: 'Subir fotos al álbum', disabled: total >= PENAS_MAX, onclick: () => { if (!guarda.get('vitor_legal')) return abrir('#hojaLegal'); const i = $('#penaArchivos'); i.value = ''; i.click(); } })))));
   }
+  // Collage del álbum a la vista de todos (también de quien no tiene el enlace de la peña)
+  if (!admin && collageDisponible() && fotosP.length) kids.push(h('div', { class: 'penaAdmin' },
+    h('h3', { text: 'Collage de ' + p.nombre }),
+    h('p', { class: 'nota', text: 'Descarga el collage con las ' + fotosP.length + (fotosP.length === 1 ? ' foto' : ' fotos') + ' del álbum.' }),
+    h('div', { class: 'fila' },
+      h('button', { type: 'button', class: 'principal', text: 'Descargar collage en imagen', onclick: () => hacerCollage(p, fotosP, 'jpg') }),
+      h('button', { type: 'button', text: 'Collage en PDF', onclick: () => hacerCollage(p, fotosP, 'pdf') }))));
   const rej = h('div', { class: 'rejillaPena' });
   if (!fotosP.length) rej.append(h('p', { class: 'vacio', text: admin ? 'El álbum está vacío. Sube las primeras fotos de la peña.' : 'Esta peña aún no ha subido fotos.' }));
   fotosP.forEach(f => {
