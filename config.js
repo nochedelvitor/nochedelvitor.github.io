@@ -1,3 +1,4 @@
+/*! © Noche de El Vítor — Todos los derechos reservados. Prohibida su copia o reutilización. nochedelvitor.es */
 // Configuración de «El Vitor en vivo». Es el único archivo que hay que tocar.
 window.VITOR_CONFIG = {
   // --- Edición. Cada año es una app aparte: sus datos guardados en el móvil no se mezclan con los de otros años.

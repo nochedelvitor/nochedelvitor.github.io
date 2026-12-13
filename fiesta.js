@@ -1,3 +1,4 @@
+/*! © Noche de El Vítor — Todos los derechos reservados. Prohibida su copia o reutilización. nochedelvitor.es */
 // Programa, portadores y vídeos, tomados de la web oficial de la fiesta (https://elvitor.com).
 // El programa no publica horas salvo la Salve; cuando el Ayuntamiento las dé, se añaden en «hora».
 (function () {

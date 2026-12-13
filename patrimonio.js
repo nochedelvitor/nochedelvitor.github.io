@@ -1,3 +1,4 @@
+/*! © Noche de El Vítor — Todos los derechos reservados. Prohibida su copia o reutilización. nochedelvitor.es */
 // Fichas de los puntos clave del recorrido, resumidas de la web municipal de Patrimonio
 // (https://patrimonio.horcajodesantiago.es). La clave es el nombre del marcador en datos.js.
 // Las fotos se cargan de esa web; con «node descargar-imagenes.js» se copian a img/.
