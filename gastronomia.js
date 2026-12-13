@@ -1,4 +1,4 @@
-/*! © Noche de El Vítor — Todos los derechos reservados. Prohibida su copia o reutilización. nochedelvitor.es */
+/*! © 2026 Noche de El Vítor · Licencia MIT · nochedelvitor.es */
 // Recetas de la fiesta y bares y restaurantes de Horcajo de Santiago.
 (function () {
 const P = 'https://patrimonio.horcajodesantiago.es/';
