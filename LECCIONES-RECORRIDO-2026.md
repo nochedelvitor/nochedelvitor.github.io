@@ -59,3 +59,8 @@ Tiempos reales tomados de las notificaciones que el moderador envió en directo 
 **Para 2027 (motor):**
 - El perfil de velocidad por tramo debe cargar **más velocidad en los tramos de madrugada** (Remedio, San Sebastián) y mantener lentos el mediodía (Rosario) y el final (Cerrillo/Isabel la Católica).
 - Es de noche cuando llegan **menos avisos** del público (2–10 por franja de 15 min en 2026, ninguno marcado "de confianza"): es justo cuando el motor más necesita el perfil para no quedarse clavado.
+
+**Otros factores a tener en cuenta para interpretar los tiempos (añadido 13-12-2026):**
+- **Climatología** (lluvia, frío, nevadas): afecta tanto al ritmo de la procesión como a la asistencia y, por tanto, al número de avisos y fotos. Conviene anotar el tiempo que hizo en cada edición junto a los tiempos.
+- **Día de la semana en que cae la fiesta** (7–8 dic): si hay días no laborables después, hay más gente —sobre todo al principio— y suele ir más lento en los primeros tramos. 
+- Por eso la ventaja de este año (más rápido de noche) puede ser en parte propia de 2026 (clima y calendario), no una regla fija: el perfil de velocidad por tramo debería poder **ajustarse cada año** según el tiempo previsto y el calendario, no quedar clavado a los tiempos de 2026.
