@@ -1,4 +1,4 @@
-/*! © 2026 Noche de El Vítor · Licencia MIT · nochedelvitor.es */
+/*! © 2026 Noche de El Vítor · nochedelvitor.es */
 /* El Vitor en vivo — lógica de la app. Configuración en config.js, recorrido en datos.js. */
 (function () {
 'use strict';

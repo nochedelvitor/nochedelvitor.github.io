@@ -1,4 +1,4 @@
-/*! © 2026 Noche de El Vítor · Licencia MIT · nochedelvitor.es */
+/*! © 2026 Noche de El Vítor · nochedelvitor.es */
 /* ¡Vítor! en vivo — trabajador de la app instalada.
    Guarda los archivos propios para que la app abra al instante y aguante cortes de cobertura.
    Los avisos, fotos y el mapa vienen siempre de la red (no se guardan aquí). */
